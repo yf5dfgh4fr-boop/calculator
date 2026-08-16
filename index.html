@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор цены</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f3f5f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #222;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+h1 {
+    text-align: center;
+    margin: 0 0 25px;
+    font-size: 27px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #666;
+    font-size: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 14px;
+    font-size: 24px;
+    outline: none;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+button {
+    border: none;
+    border-radius: 14px;
+    padding: 17px;
+    font-size: 20px;
+    font-weight: 700;
+    background: #2481cc;
+    color: white;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.result {
+    margin-top: 22px;
+    padding: 20px;
+    background: #eef7ff;
+    border-radius: 17px;
+    text-align: center;
+}
+
+.result-title {
+    color: #666;
+    font-size: 14px;
+}
+
+.result-price {
+    margin-top: 5px;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.error {
+    color: #d00000;
+    text-align: center;
+    margin-top: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<h1>Калькулятор цены</h1>
+
+<label for="amount">
+Первоначальная цена
+</label>
+
+<input
+    id="amount"
+    type="number"
+    inputmode="decimal"
+    placeholder="1000"
+>
+
+<div class="buttons">
+
+<button onclick="calculate(10)">
+10%
+</button>
+
+<button onclick="calculate(12)">
+12%
+</button>
+
+</div>
+
+<div id="result" class="result" style="display:none;">
+
+<div class="result-title">
+Окончательная цена
+</div>
+
+<div id="price" class="result-price">
+</div>
+
+</div>
+
+<div id="error" class="error">
+</div>
+
+</div>
+</div>
+
+<script>
+
+function calculate(percent) {
+
+    const amount =
+        Number(document.getElementById("amount").value);
+
+    const error =
+        document.getElementById("error");
+
+    if (!amount || amount <= 0) {
+
+        error.textContent =
+            "Введите первоначальную цену";
+
+        return;
+    }
+
+    error.textContent = "";
+
+    const target = amount * 1.27;
+
+    const finalPrice =
+        target /
+        (1 - percent / 100) /
+        0.86;
+
+    const rounded =
+        Math.round(finalPrice);
+
+    document.getElementById("price").textContent =
+        rounded.toLocaleString("ru-RU") + " ₽";
+
+    document.getElementById("result").style.display =
+        "block";
+}
+
+</script>
+
+</body>
+</html>
